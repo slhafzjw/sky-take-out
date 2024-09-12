@@ -67,5 +67,5 @@ public interface DishMapper {
      * @return
      */
     @Select("select * from dish where category_id = #{categoryId}")
-    List<Dish> selectByCategoryId(String categoryId);
+    List<Dish> selectByCategoryId(Long categoryId);
 }
