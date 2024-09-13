@@ -68,4 +68,6 @@ public interface DishMapper {
      */
     @Select("select * from dish where category_id = #{categoryId}")
     List<Dish> selectByCategoryId(Long categoryId);
+
+    List<Dish> selectByDishIdsAndStatusDisable(List<Long> dishIds);
 }

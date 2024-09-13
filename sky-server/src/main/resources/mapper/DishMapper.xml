@@ -27,7 +27,7 @@
     <delete id="deleteByIds">
         delete from dish where id in
         <foreach collection="ids" item="id" separator="," open="(" close=")">
-                #{id}
+            #{id}
         </foreach>
     </delete>
     <select id="pageQuery" resultType="com.sky.vo.DishVO">
@@ -47,5 +47,12 @@
             </if>
         </where>
         order by dish.create_time desc
+    </select>
+    <select id="selectByDishIdsAndStatusDisable" resultType="com.sky.entity.Dish">
+        select * from dish where id in
+        <foreach collection="dishIds" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+        and status = 0
     </select>
 </mapper>

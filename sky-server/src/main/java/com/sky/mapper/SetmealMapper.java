@@ -30,4 +30,7 @@ public interface SetmealMapper {
     Setmeal selectById(Long id);
 
     void deleteBatch(List<Long> ids);
+
+    @AutoFill(OperationType.UPDATE)
+    void update(Setmeal setmeal);
 }
