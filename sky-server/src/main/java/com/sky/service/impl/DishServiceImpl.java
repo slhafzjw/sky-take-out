@@ -175,7 +175,6 @@ public class DishServiceImpl implements DishService {
      */
     @Override
     @Transactional
-    //TODO 菜品关联套餐状态
     public void startOrStop(Integer status, Long id) {
         //更新菜品状态
         Dish dish = Dish.builder()
