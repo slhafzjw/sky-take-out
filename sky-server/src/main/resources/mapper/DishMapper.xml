@@ -55,4 +55,10 @@
         </foreach>
         and status = 0
     </select>
+    <select id="selectDishBySetmealId" resultType="com.sky.vo.DishItemVO">
+        select copies,description,image,d.name
+        from sky_take_out.setmeal_dish s
+                 join dish d on d.id = s.dish_id
+        where s.setmeal_id = #{id}
+    </select>
 </mapper>

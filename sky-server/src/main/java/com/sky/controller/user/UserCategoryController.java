@@ -4,6 +4,7 @@ import com.sky.entity.Category;
 import com.sky.result.Result;
 import com.sky.service.CategoryService;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,6 +23,7 @@ public class UserCategoryController {
     private CategoryService categoryService;
 
     @GetMapping("/list")
+    @ApiOperation("category list")
     public Result<List<Category>> list(Integer type){
         log.info("user category list: {}",type);
         List<Category> list = categoryService.list(type);
