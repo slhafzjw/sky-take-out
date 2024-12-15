@@ -30,4 +30,7 @@ public interface CategoryMapper {
 
     @Select("select * from category where type = #{type}")
     List<Category> selectByType(Integer type);
+
+    @Select("select * from category")
+    List<Category> selectCategory();
 }

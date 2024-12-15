@@ -126,6 +126,12 @@ public class CategoryServiceImpl implements CategoryService {
      */
     @Override
     public List<Category> list(Integer type) {
-        return categoryMapper.selectByType(type);
+        List<Category> categoryList;
+        if (type == null){
+            categoryList = categoryMapper.selectCategory();
+        }else {
+            categoryList = categoryMapper.selectByType(type);
+        }
+        return categoryList;
     }
 }

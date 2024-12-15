@@ -10,8 +10,11 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Objects;
 
+/**
+ * @author SLHAF
+ */
 @RestController("userShopController")
-@RequestMapping("/admin/user")
+@RequestMapping("/user/shop")
 @Api(tags = "店铺操作接口")
 @Slf4j
 public class ShopController {
