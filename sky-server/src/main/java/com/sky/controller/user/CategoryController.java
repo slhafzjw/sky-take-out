@@ -14,11 +14,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-@RestController
+@RestController("UserCategoeyController")
 @RequestMapping("/user/category")
 @Api(tags = "Category")
 @Slf4j
-public class UserCategoryController {
+public class CategoryController {
     @Autowired
     private CategoryService categoryService;
 

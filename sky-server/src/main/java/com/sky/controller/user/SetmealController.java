@@ -16,11 +16,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-@RestController
+@RestController("UserSetmealController")
 @RequestMapping("/user/setmeal")
 @Api(tags = "UserSetmeal")
 @Slf4j
-public class UserSetmealController {
+public class SetmealController {
     @Autowired
     private SetmealService setmealService;
 

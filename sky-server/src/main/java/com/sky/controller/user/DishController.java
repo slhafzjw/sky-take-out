@@ -12,11 +12,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-@RestController
+@RestController("UserDishController")
 @RequestMapping("/user/dish")
 @Api(tags = "UserDish")
 @Slf4j
-public class UserDishController {
+public class DishController {
     @Autowired
     private DishService dishService;
 
