@@ -43,7 +43,16 @@ public class ShoppingCartController {
     @GetMapping("/list")
     @ApiOperation("list shopping cart")
     public Result<List<ShoppingCart>> list(){
+        log.info("list shopping cart");
         List<ShoppingCart> list = shoppingCartService.listShoppingCart();
         return Result.success(list);
+    }
+
+    @DeleteMapping("/clean")
+    @ApiOperation("clean the shopping cart")
+    public Result clean(){
+        log.info("clean shopping cart");
+        shoppingCartService.cleanShoppingCart();
+        return Result.success();
     }
 }

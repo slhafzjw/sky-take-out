@@ -22,4 +22,9 @@ public interface ShoppingCartService {
      * @return
      */
     List<ShoppingCart> listShoppingCart();
+
+    /**
+     * clean shopping cart
+     */
+    void cleanShoppingCart();
 }
