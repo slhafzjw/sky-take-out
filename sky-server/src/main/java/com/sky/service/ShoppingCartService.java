@@ -1,7 +1,10 @@
 package com.sky.service;
 
 import com.sky.dto.ShoppingCartDTO;
+import com.sky.entity.ShoppingCart;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public interface ShoppingCartService {
@@ -13,4 +16,10 @@ public interface ShoppingCartService {
      *                        It includes dishId, setmealId, and dishFlavor necessary for identifying and customizing the item.
      */
     void addIntoShoppingCart(ShoppingCartDTO shoppingCartDTO);
+
+    /**
+     * list shopping cart of current user
+     * @return
+     */
+    List<ShoppingCart> listShoppingCart();
 }
