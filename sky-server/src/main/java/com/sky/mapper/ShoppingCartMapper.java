@@ -45,4 +45,10 @@ public interface ShoppingCartMapper {
      */
     @Delete("delete from sky_take_out.shopping_cart where user_id = #{userId}")
     void clean(Long userId);
+
+    /**
+     * delete the item that number is 0 from the shopping cart
+     * @param shoppingCart
+     */
+    void delete(ShoppingCart shoppingCart);
 }

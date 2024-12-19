@@ -94,4 +94,28 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
         Long userId = BaseContext.getCurrentId();
         shoppingCartMapper.clean(userId);
     }
+
+    /**
+     * subtract an item from the shopping cart
+     * @param shoppingCartDTO
+     */
+    @Override
+    public void subtractFromShoppingCart(ShoppingCartDTO shoppingCartDTO) {
+        //construct an object that contains the basic properties : userId, set meal/dish id, dish flavor
+        ShoppingCart shoppingCart = new ShoppingCart();
+        BeanUtils.copyProperties(shoppingCartDTO, shoppingCart);
+        shoppingCart.setUserId(BaseContext.getCurrentId());
+
+        List<ShoppingCart> list = shoppingCartMapper.list(shoppingCart);
+        if (!list.isEmpty()) {
+            shoppingCart = list.get(0);
+            //check the number of shopping cart
+            if (shoppingCart.getNumber() > 1) {
+                shoppingCart.setNumber(shoppingCart.getNumber() - 1);
+                shoppingCartMapper.updateNumberById(shoppingCart);
+            } else {
+                shoppingCartMapper.delete(shoppingCart);
+            }
+        }
+    }
 }

@@ -27,4 +27,10 @@ public interface ShoppingCartService {
      * clean shopping cart
      */
     void cleanShoppingCart();
+
+    /**
+     * subtract an item from the shopping cart
+     * @param shoppingCartDTO
+     */
+    void subtractFromShoppingCart(ShoppingCartDTO shoppingCartDTO);
 }

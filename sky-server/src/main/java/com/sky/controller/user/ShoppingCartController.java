@@ -48,11 +48,27 @@ public class ShoppingCartController {
         return Result.success(list);
     }
 
+    /**
+     * clean shopping cart
+     * @return
+     */
     @DeleteMapping("/clean")
     @ApiOperation("clean the shopping cart")
     public Result clean(){
         log.info("clean shopping cart");
         shoppingCartService.cleanShoppingCart();
+        return Result.success();
+    }
+
+    /**
+     * subtract an item from the shopping cart
+     * @param shoppingCartDTO
+     * @return
+     */
+    @PostMapping("/sub")
+    @ApiOperation("subtract an item from the shopping cart")
+    public Result sub(@RequestBody ShoppingCartDTO shoppingCartDTO){
+        shoppingCartService.subtractFromShoppingCart(shoppingCartDTO);
         return Result.success();
     }
 }
