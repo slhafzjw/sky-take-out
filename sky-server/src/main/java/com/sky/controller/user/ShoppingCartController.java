@@ -15,7 +15,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/user/shoppingCart")
 @Slf4j
-@Api(tags = "shoppingCart-controller")
+@Api(tags = "ShoppingCart-Controller")
 public class ShoppingCartController {
 
     @Autowired
