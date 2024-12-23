@@ -1,0 +1,16 @@
+package com.sky.mapper;
+
+import com.sky.entity.OrderDetail;
+import org.apache.ibatis.annotations.Mapper;
+
+import java.util.List;
+
+@Mapper
+public interface OrderDetailMapper {
+
+    /**
+     * insert order details into table order_detail
+     * @param orderDetails
+     */
+    void insertBatch(List<OrderDetail> orderDetails);
+}
