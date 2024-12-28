@@ -15,9 +15,7 @@ import com.sky.mapper.*;
 import com.sky.result.PageResult;
 import com.sky.service.OrderService;
 import com.sky.utils.WeChatPayUtil;
-import com.sky.vo.OrderPaymentVO;
-import com.sky.vo.OrderSubmitVO;
-import com.sky.vo.OrderVO;
+import com.sky.vo.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -172,7 +170,7 @@ public class OrderServiceImpl implements OrderService {
     @Override
     public PageResult getHistoryOrders(Integer page, Integer pageSize, Integer status) {
         Long userId = BaseContext.getCurrentId();
-        PageHelper.startPage(page,pageSize);
+        PageHelper.startPage(page, pageSize);
         OrdersPageQueryDTO ordersPageQueryDTO = new OrdersPageQueryDTO();
         ordersPageQueryDTO.setUserId(userId);
         ordersPageQueryDTO.setStatus(status);
@@ -188,7 +186,7 @@ public class OrderServiceImpl implements OrderService {
                 list.add(orderVO);
             }
         }
-        return new PageResult(list.size(),list);
+        return new PageResult(list.size(), list);
     }
 
     @Override
@@ -233,19 +231,48 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public PageResult pageQuery(OrdersPageQueryDTO ordersPageQueryDTO) {
-        PageHelper.startPage(ordersPageQueryDTO.getPage(),ordersPageQueryDTO.getPageSize());
+        PageHelper.startPage(ordersPageQueryDTO.getPage(), ordersPageQueryDTO.getPageSize());
         Page<Orders> ordersPage = orderMapper.pageQuery(ordersPageQueryDTO);
         List<OrderVO> list = new ArrayList<>();
         for (Orders orders : ordersPage) {
             OrderVO orderVO = new OrderVO();
             BeanUtils.copyProperties(orders, orderVO);
             List<OrderDetail> orderDetailList = orderDetailMapper.getByOrderId(orders.getId());
-            String orderDishes = Arrays.toString(orderDetailList.toArray());
-            orderDishes = orderDishes.substring(1, orderDishes.length() - 1);
-            orderVO.setOrderDishes(orderDishes);
+            StringBuilder orderDishes = new StringBuilder();
+            for (OrderDetail orderDetail : orderDetailList) {
+                orderDishes.append(orderDetail.getName()).append(",");
+            }
+            orderVO.setOrderDishes(orderDishes.substring(0, orderDishes.length() - 1));
             list.add(orderVO);
         }
-        return new PageResult(list.size(),list);
+        return new PageResult(list.size(), list);
+    }
+
+    @Override
+    public OrderStatisticsVO statistics() {
+        int confirmed = orderMapper.countStatus(Orders.CONFIRMED);
+        int deliveryInProgress = orderMapper.countStatus(Orders.DELIVERY_IN_PROGRESS);
+        int toBeConfirmed = orderMapper.countStatus(Orders.TO_BE_CONFIRMED);
+        OrderStatisticsVO orderStatisticsVO = new OrderStatisticsVO();
+        orderStatisticsVO.setConfirmed(confirmed);
+        orderStatisticsVO.setDeliveryInProgress(deliveryInProgress);
+        orderStatisticsVO.setToBeConfirmed(toBeConfirmed);
+        return orderStatisticsVO;
+    }
+
+    @Override
+    public OrderVO details(Long id) {
+        Orders orders = orderMapper.getById(id);
+        List<OrderDetail> orderDetailList = orderDetailMapper.getByOrderId(orders.getId());
+        StringBuilder orderDishes = new StringBuilder();
+        for (OrderDetail orderDetail : orderDetailList) {
+            orderDishes.append(orderDetail.getName()).append(",");
+        }
+        OrderVO orderVO = new OrderVO();
+        BeanUtils.copyProperties(orders, orderVO);
+        orderVO.setOrderDetailList(orderDetailList);
+        orderVO.setOrderDishes(orderDishes.substring(0, orderDishes.length() - 1));
+        return orderVO;
     }
 
 }
