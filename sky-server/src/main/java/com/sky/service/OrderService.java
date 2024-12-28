@@ -1,8 +1,6 @@
 package com.sky.service;
 
-import com.sky.dto.OrdersPageQueryDTO;
-import com.sky.dto.OrdersPaymentDTO;
-import com.sky.dto.OrdersSubmitDTO;
+import com.sky.dto.*;
 import com.sky.result.PageResult;
 import com.sky.vo.*;
 import org.springframework.stereotype.Service;
@@ -48,10 +46,10 @@ public interface OrderService {
     OrderVO getOrderDetailById(Long id);
 
     /**
-     * cancel order
+     * cancel order by user
      * @param id
      */
-    void cancel(Long id);
+    void cancelByUser(Long id);
 
     /**
      * repeat order by order id
@@ -79,4 +77,34 @@ public interface OrderService {
      * @return
      */
     OrderVO details(Long id);
+
+    /**
+     * confirm order
+     * @param ordersConfirmDTO
+     */
+    void confirm(OrdersConfirmDTO ordersConfirmDTO);
+
+    /**
+     * reject order
+     * @param ordersRejectionDTO
+     */
+    void rejection(OrdersRejectionDTO ordersRejectionDTO);
+
+    /**
+     * cancel order by admin
+     * @param ordersCancelDTO
+     */
+    void cancelFromAdmin(OrdersCancelDTO ordersCancelDTO);
+
+    /**
+     * delivery order
+     * @param id
+     */
+    void delivery(Long id);
+
+    /**
+     * complete order
+     * @param id
+     */
+    void complete(Long id);
 }
